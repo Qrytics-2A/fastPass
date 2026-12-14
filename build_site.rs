@@ -69,7 +69,23 @@ fn main() -> std::io::Result<()> {
                 } {
                     write!(html, r#"<details><summary>View the real macOS screen</summary><figure style="margin:1rem 0"><img src="{image}" width="717" height="626" loading="lazy" style="display:block;width:100%;height:auto" alt="{description}"><figcaption>{description}. Screenshot from macOS Sequoia 15.8.3 (24H241); this is a still reference, not a recording.</figcaption></figure></details>"#).unwrap();
                 } else if let Some((name, description, w, h)) = match (i, j) {
-                    (0, 0) | (0, 2) | (0, 3) => Some((
+                    (0, 2) => Some((
+                        "quick-scan",
+                        "Quick scan button followed by the scan in progress",
+                        795,
+                        393,
+                    )),
+                    (4, 2) => Some((
+                        "sort-apps",
+                        "Installed apps opens its Sort by menu, with Size (Large to small) available",
+                        478,
+                        583,
+                    )),
+                    _ => None,
+                } {
+                    write!(html, r#"<details><summary>Play the real Windows 11 screen sequence</summary><figure style="margin:1rem 0"><img src="win11-{name}.webp" width="{w}" height="{h}" loading="lazy" style="display:block;width:100%;height:auto" alt="{description}"><figcaption>{description}. Captured on Windows 11 Enterprise build 26200. Animated screenshots, not continuous video.</figcaption></figure></details>"#).unwrap();
+                } else if let Some((name, description, w, h)) = match (i, j) {
+                    (0, 0) | (0, 3) => Some((
                         "security",
                         "Virus & threat protection: Quick scan, Scan options, and Protection history",
                         795,
