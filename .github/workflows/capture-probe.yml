@@ -1,0 +1,44 @@
+name: Native screen capture probe
+on:
+  push:
+    paths: ['.github/workflows/capture-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Capture Windows Security
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          mkdir capture
+          Start-Process 'windowsdefender://threat'
+          Start-Sleep -Seconds 5
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen
+          if (-not $screen) { throw 'No interactive display' }
+          $b = $screen.Bounds
+          $img = [System.Drawing.Bitmap]::new($b.Width, $b.Height)
+          $g = [System.Drawing.Graphics]::FromImage($img)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $img.Save((Join-Path $PWD 'capture/windows-probe.png'))
+      - name: Capture macOS System Settings
+        if: runner.os == 'macOS'
+        run: |
+          mkdir capture
+          open 'x-apple.systempreferences:com.apple.Software-Update-Settings.extension'
+          sleep 5
+          screencapture -x capture/macos-probe.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture-${{ matrix.os }}
+          path: capture/*.png
+          if-no-files-found: error
+          retention-days: 1
