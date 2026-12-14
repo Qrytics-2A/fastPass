@@ -1,0 +1,82 @@
+name: Capture real desktop sequences
+on:
+  push:
+    paths: ['.github/workflows/capture-sequences.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-11-arm
+    timeout-minutes: 5
+    steps:
+      - shell: pwsh
+        run: |
+          mkdir out
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          Add-Type @'
+          using System.Runtime.InteropServices;
+          public static class Mouse {
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,uint e);
+          }
+          '@
+          function Click($x,$y) { [Mouse]::SetCursorPos($x,$y) | Out-Null; Start-Sleep -Milliseconds 250; [Mouse]::mouse_event(2,0,0,0,0); [Mouse]::mouse_event(4,0,0,0,0) }
+          function Take($name) {
+            $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $im=[System.Drawing.Bitmap]::new($b.Width,$b.Height)
+            $g=[System.Drawing.Graphics]::FromImage($im)
+            $g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size)
+            $im.Save((Join-Path $PWD ('out/'+$name+'.png'))); $g.Dispose(); $im.Dispose()
+          }
+          Start-Sleep -Seconds 9
+          Click 571 375
+          Click 571 597
+          Click 867 657
+          Start-Sleep -Seconds 4
+          Click 867 657
+          Start-Sleep -Seconds 7
+          $sh=New-Object -ComObject WScript.Shell
+          $sh.SendKeys('{ESC}')
+          Start-Process 'ms-settings:appsfeatures'
+          Start-Sleep -Seconds 5
+          Take apps-before
+          Click 750 221
+          Start-Sleep -Seconds 2
+          Take apps-sort
+          $sh.SendKeys('{ESC}')
+          Start-Process 'windowsdefender://threat'
+          Start-Sleep -Seconds 5
+          Take security-before
+          Click 250 346
+          Start-Sleep -Seconds 2
+          Take security-scan
+          Start-Sleep -Seconds 4
+          Take security-later
+          (Get-CimInstance Win32_OperatingSystem | Select-Object Caption,BuildNumber) | Out-File out/build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-sequences
+          path: out/
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir out
+          sw_vers > out/build.txt
+          open 'x-apple.systempreferences:com.apple.systempreferences.GeneralSettings'
+          sleep 5
+          screencapture -x out/general.png
+          open 'x-apple.systempreferences:com.apple.settings.Storage'
+          sleep 16
+          screencapture -x out/storage.png
+          sleep 8
+          screencapture -x out/storage-later.png
+          open 'x-apple.systempreferences:com.apple.LoginItems-Settings.extension'
+          sleep 5
+          screencapture -x out/login.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-sequences
+          path: out/
