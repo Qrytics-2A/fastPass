@@ -1,0 +1,58 @@
+name: Capture native desktop library
+on:
+  push:
+    paths: ['.github/workflows/capture-library.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir out
+          take() { sleep 4; screencapture -x "out/$1.png"; }
+          sw_vers > out/mac-build.txt
+          open 'x-apple.systempreferences:com.apple.LoginItems-Settings.extension'
+          take mac-login
+          open -a 'Activity Monitor'
+          sleep 3
+          osascript -e 'tell application "System Events" to tell process "Activity Monitor" to click radio button "Memory" of toolbar 1 of window 1' || true
+          take mac-memory
+          open 'x-apple.systempreferences:com.apple.settings.Storage'
+          take mac-storage
+          osascript -e 'tell application "Finder" to open home'
+          take mac-finder
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-mac-library
+          path: out/
+  win:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - shell: pwsh
+        run: |
+          mkdir out
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          function Take($name) {
+            Start-Sleep -Seconds 5
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $im = [System.Drawing.Bitmap]::new($b.Width, $b.Height)
+            $g = [System.Drawing.Graphics]::FromImage($im)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $im.Save((Join-Path $PWD "out/$name.png")); $g.Dispose(); $im.Dispose()
+          }
+          (Get-CimInstance Win32_OperatingSystem).Caption | Set-Content out/win-edition.txt
+          Start-Process 'ms-settings:storagesense'; Take win-storage
+          Start-Process 'ms-settings:storagepolicies'; Take win-storage-policy
+          Start-Process 'ms-settings:appsfeatures'; Take win-apps
+          Start-Process 'ms-settings:startupapps'; Take win-startup
+          Start-Process taskmgr; Take win-task-manager
+          try { Start-Process 'windowsdefender://threat' } catch { Write-Warning $_ }
+          Take win-security
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-windows-library
+          path: out/
