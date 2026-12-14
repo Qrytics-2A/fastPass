@@ -1,0 +1,34 @@
+name: Record native macOS walkthrough
+on:
+  push:
+    paths: ['.github/workflows/capture-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - name: Record real System Settings screens
+        run: |
+          mkdir -p capture frames
+          sw_vers
+          open -a 'System Settings'
+          sleep 3
+          screencapture -x frames/01.png
+          open 'x-apple.systempreferences:com.apple.systempreferences.GeneralSettings'
+          sleep 3
+          screencapture -x frames/02.png
+          open 'x-apple.systempreferences:com.apple.Software-Update-Settings.extension'
+          sleep 5
+          screencapture -x frames/03.png
+          sleep 5
+          screencapture -x frames/04.png
+          cp frames/*.png capture/
+          sw_vers > capture/build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-software-update-native
+          path: capture/
+          if-no-files-found: error
