@@ -1,0 +1,17 @@
+[package]
+name = "fastpass"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Offline, guided computer maintenance and game performance walkthroughs"
+
+[[bin]]
+name = "fastpass"
+path = "main.rs"
+
+[dependencies]
+eframe = { version = "0.32.3", default-features = false, features = ["default_fonts", "glow", "x11"] }
+
+[profile.release]
+lto = "thin"
+strip = true
