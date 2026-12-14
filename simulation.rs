@@ -5,6 +5,8 @@ use std::fmt::Write;
 
 pub const CSS: &str = r#"
 .sim{margin:.75rem 0 1rem}.sim legend{font-size:.78rem;font-weight:700;color:#0043ce}.sim fieldset{border:0;padding:0;margin:0;min-inline-size:0}.sim input{position:absolute;opacity:0;width:1px;height:1px}.sim label{display:inline-block;cursor:pointer;border:1px solid #8d8d8d;padding:.36rem .64rem;margin:.35rem .25rem .35rem 0;font-size:.85rem;background:#fff}.sim input:checked+label{background:#0043ce;color:#fff;border-color:#0043ce}.sim input:focus-visible+label{outline:3px solid #0f62fe;outline-offset:2px}.screen{position:relative;overflow:hidden;display:grid;grid-template-areas:'screen';isolation:isolate;background:#132343;border:1px solid #344966}.scene{grid-area:screen;display:grid;grid-template-rows:1fr auto;min-height:19rem;visibility:hidden;color:#161616;background:radial-gradient(ellipse at 79% 70%,#5588e6,#172f62 60%,#131d42);font:500 .86rem/1.35 system-ui,sans-serif}.scene.mac{background:linear-gradient(140deg,#2d2768,#985079 62%,#d5886f);grid-template-rows:auto 1fr auto}.menu-bar{background:#292333;color:#fff;padding:.28rem .65rem;font-size:.72rem;letter-spacing:.04em}.window{align-self:center;width:min(91%,35rem);margin:.85rem auto;background:#f4f6fb;border:1px solid #a6b4cc;box-shadow:0 12px 28px #0006;min-width:0}.titlebar{display:flex;justify-content:space-between;gap:.35rem;padding:.45rem .66rem;background:#e5eaf4;border-bottom:1px solid #bec8d7;font-weight:650}.mac .titlebar{background:#ece9ee}.window-grid{display:grid;grid-template-columns:minmax(0,29%) minmax(0,1fr);min-height:9.8rem}.window-nav{min-width:0;padding:.62rem .46rem;background:#e9eef6;color:#313e56;border-right:1px solid #c7d1df;font-size:.72rem;overflow-wrap:anywhere}.window-nav span{display:block;padding:.25rem .1rem}.pane{min-width:0;padding:.6rem}.pane h4{font-size:1rem;margin:0 0 .35rem;overflow-wrap:anywhere}.ui-item{padding:.32rem .45rem;margin:.23rem 0;background:#fff;border:1px solid #d6deeb;overflow-wrap:anywhere}.target{position:relative;margin-right:.6rem;outline:2px solid #0055e8;background:#e3edff;color:#00285e;font-weight:700}.pointer{position:absolute;right:-.65rem;bottom:-.5rem;width:1.28rem;height:1.45rem;filter:drop-shadow(0 1px 1px #0008);animation:click 1.15s ease-out both}.scene.game{background:repeating-linear-gradient(138deg,#283344 0 45px,#222c3b 45px 90px);color:#e7edf8}.game .window{background:#202c3e;border-color:#566982}.game .titlebar,.game .window-nav{background:#101c2b;color:#dbeaff;border-color:#536278}.game .ui-item{background:#2c3d55;border-color:#546782}.game .target{background:#d5e8ff;color:#0b274e}.scene.ow{background-color:#442e30}.ow .titlebar{border-top:3px solid #ff9b43}.league .titlebar{border-top:3px solid #d4b475}.val .titlebar{border-top:3px solid #ff6578}.taskbar{display:flex;align-items:center;justify-content:center;gap:.65rem;padding:.36rem;background:#131b2c;color:#f2f5fc;font-size:.72rem}.taskbar span{padding:.16rem .36rem;background:#33425d}.mac .taskbar{margin:0 auto .36rem;background:#2c233c}.game .taskbar{justify-content:space-between;padding-inline:.7rem}.scene.start .window{max-width:27rem;align-self:end;border-radius:.6rem;background:#f0f4fc}.start .titlebar{background:#f0f4fc}.start .window-grid{grid-template-columns:1fr;min-height:8rem}.start .window-nav{display:none}.search-box{padding:.38rem .55rem;margin-bottom:.45rem;border:1px solid #9cabbe;border-radius:1rem;background:white;color:#3a4660}.scene-caption{margin:.55rem 0 0;color:#525252;font-size:.79rem}.screen .scene{pointer-events:none}.c1:checked~.screen .f1,.c2:checked~.screen .f2,.c3:checked~.screen .f3,.c4:checked~.screen .f4{visibility:visible}.play:checked~.screen .scene{animation:show-frame 1ms steps(1,end) forwards;animation-delay:calc(var(--frame) * 1.8s)}.play:checked~.screen .pointer{animation-delay:calc(var(--frame) * 1.8s)}@keyframes show-frame{from,to{visibility:visible}}@keyframes click{0%{transform:translate(14px,10px)}65%{transform:translate(0,0) scale(1)}76%{transform:scale(.78)}100%{transform:scale(1)}}@media(max-width:460px){.scene{min-height:17rem}.window{width:94%}.window-grid{grid-template-columns:minmax(0,27%) minmax(0,1fr)}.pane,.window-nav{padding:.35rem}.sim label{font-size:.79rem}}@media(prefers-reduced-motion:reduce){.sim .play,.sim .play+label{display:none}.sim .pointer{animation:none!important}}
+
+.scene.win{background:radial-gradient(ellipse at 68% 56%,#3376d7,#102858 58%,#102349)}.scene.mac{background:radial-gradient(ellipse at 80% 20%,#7b64c3,transparent 62%),linear-gradient(150deg,#191639,#50519a 58%,#9e6baf)}.win .window,.mac .window{border-radius:.55rem;overflow:hidden}.win .titlebar,.mac .titlebar{background:#f9f9fb;font-size:.78rem}.mac .titlebar{justify-content:flex-start;gap:.58rem}.traffic{display:inline-flex;gap:.26rem;align-items:center}.traffic i{width:.55rem;height:.55rem;border-radius:50%;background:#ff5f57}.traffic i:nth-child(2){background:#febc2e}.traffic i:nth-child(3){background:#28c840}.win .window-nav,.mac .window-nav{background:#eef0f4}.win .pane,.mac .pane{background:#f9f9fb}.win .taskbar{position:relative;background:#ebeef7;color:#172542;border-top:1px solid #fff}.taskbar .apps{display:flex;gap:.42rem;align-items:center;background:none}.apps i{display:grid;place-content:center;width:1.48rem;height:1.42rem;border-radius:.31rem;background:#2077db;color:#fff;font-style:normal}.apps i:nth-child(2){background:#eee;color:#132343}.apps i:nth-child(3){background:#a36500}.apps i:nth-child(4){background:#526374}.mac .taskbar{border-radius:.72rem;background:#fff4;border:1px solid #fffa;backdrop-filter:blur(8px)}.taskbar .status{background:none;font-variant-numeric:tabular-nums}.game .window{width:96%;border-radius:0}.game .titlebar{font-size:.76rem;letter-spacing:.065em;font-weight:800}.ow .window{background:#eef1f6;color:#172336}.ow .window-nav{background:#dae3ed;color:#172336}.ow .titlebar{background:#eef1f6;color:#172336}.ow .ui-item{background:#e5ecf3;border-color:#b6c4d1}.ow .target{background:#ffe3c7;color:#562700}.league .window{background:#0c1722;border-color:#ac8f58}.league .titlebar,.league .window-nav{color:#e4cb96}.val .window{background:#111e2b}.val .titlebar{border-top-color:#fa5365}.val .target{background:#fbdce1;color:#561425}.scene .desktop-start{background:#0575d9!important;color:white!important}.scene .desktop-start.target{outline-offset:2px}.setup{font-size:.69rem;color:#526273;padding:.35rem}.scene.game .setup{color:#bbc8d9}
 "#;
 
 // One concrete endpoint per tutorial step. Example values are deliberately illustrative.
@@ -166,6 +168,7 @@ pub fn render(html: &mut String, g: &Guide, s: &Step, gi: usize, si: usize) {
     html.push_str("<div class=\"screen\" aria-hidden=\"true\">");
     for (k, &target) in s.path.iter().enumerate() {
         let page = if k == 0 { app } else { s.path[k - 1] };
+        let desktop_start = gi == 0 && si == 0 && k == 0;
         let end = k + 1 == s.path.len();
         let mut window = app;
         if gi == 0 && si == 0 {
@@ -190,41 +193,64 @@ pub fn render(html: &mut String, g: &Guide, s: &Step, gi: usize, si: usize) {
         )
         .unwrap();
         if kind == "mac" {
-            write!(html,"<div class=\"menu-bar\">{} &nbsp; File &nbsp; Edit &nbsp; View &nbsp; Window</div>",escape(window)).unwrap();
+            write!(html,"<div class=\"menu-bar\"><b>● &nbsp; {}</b> &nbsp; File &nbsp; Edit &nbsp; View &nbsp; Window <span style=\"float:right\">⌕ &nbsp; 9:41</span></div>",escape(window)).unwrap();
         }
-        write!(html,"<div class=\"window\"><div class=\"titlebar\"><span>{}</span><span>{}</span></div><div class=\"window-grid\"><div class=\"window-nav\">",escape(window),if kind=="mac" {"● ● ●"} else {"– &nbsp; □ &nbsp; ×"}).unwrap();
-        for n in nav.split('|') {
-            write!(html, "<span>{}</span>", escape(n)).unwrap();
-        }
-        html.push_str("</div><div class=\"pane\">");
-        if (gi == 0 && si == 0 && k < 2) || (gi == 3 && si == 0 && k == 0) {
-            write!(
-                html,
-                "<div class=\"search-box\">{}</div>",
-                if gi == 3 {
-                    "Search: Activity Monitor"
-                } else if k == 0 {
-                    "Type here to search"
-                } else {
-                    "Search: Windows Security"
-                }
-            )
-            .unwrap();
-        }
-        write!(html,"<h4>{}</h4><div class=\"ui-item target\">{}<svg class=\"pointer\" viewBox=\"0 0 22 26\"><path d=\"M2 2v18l5-5 4 8 4-2-4-8h8Z\" fill=\"#101827\" stroke=\"white\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/></svg></div>",escape(page),escape(target)).unwrap();
-        if end {
-            for value in EXAMPLES[gi][si].split('|') {
-                write!(html, "<div class=\"ui-item\">{}</div>", escape(value)).unwrap();
+        if !desktop_start {
+            let controls = if kind == "mac" {
+                "<span class=\"traffic\"><i></i><i></i><i></i></span>"
+            } else {
+                "<span>– &nbsp; □ &nbsp; ×</span>"
+            };
+            let title = format!("<span>{}</span>", escape(window));
+            write!(html,"<div class=\"window\"><div class=\"titlebar\">{}{}</div><div class=\"window-grid\"><div class=\"window-nav\">",if kind=="mac" {controls} else {&title}, if kind=="mac" {&title} else {controls}).unwrap();
+            for n in nav.split('|') {
+                write!(html, "<span>{}</span>", escape(n)).unwrap();
             }
+            html.push_str("</div><div class=\"pane\">");
+            if (gi == 0 && si == 0 && k < 2) || (gi == 3 && si == 0 && k == 0) {
+                write!(
+                    html,
+                    "<div class=\"search-box\">{}</div>",
+                    if gi == 3 {
+                        "Search: Activity Monitor"
+                    } else if k == 0 {
+                        "Type here to search"
+                    } else {
+                        "Search: Windows Security"
+                    }
+                )
+                .unwrap();
+            }
+            write!(html,"<h4>{}</h4><div class=\"ui-item target\">{}<svg class=\"pointer\" viewBox=\"0 0 22 26\"><path d=\"M2 2v18l5-5 4 8 4-2-4-8h8Z\" fill=\"#101827\" stroke=\"white\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/></svg></div>",escape(page),escape(target)).unwrap();
+            if end {
+                for value in EXAMPLES[gi][si].split('|') {
+                    write!(html, "<div class=\"ui-item\">{}</div>", escape(value)).unwrap();
+                }
+            } else {
+                write!(
+                    html,
+                    "<div class=\"ui-item\">Next: {}</div>",
+                    escape(s.path[k + 1])
+                )
+                .unwrap();
+            }
+            html.push_str("</div></div></div>");
         } else {
-            write!(
-                html,
-                "<div class=\"ui-item\">Next: {}</div>",
-                escape(s.path[k + 1])
-            )
-            .unwrap();
+            html.push_str("<div></div>");
         }
-        write!(html,"</div></div></div><div class=\"taskbar\"><span>{}</span><span>{:02} / {:02}</span></div></div>",escape(dock),k+1,s.path.len()).unwrap();
+        if kind.starts_with("game") {
+            write!(html,"<div class=\"taskbar\"><span>{}</span><span class=\"status\">{:02} / {:02}</span></div>",escape(dock),k+1,s.path.len()).unwrap();
+        } else {
+            let icons = if kind == "mac" {
+                "<i>▣</i><i>◈</i><i>⚙</i>"
+            } else if desktop_start {
+                "<i class=\"desktop-start target\" title=\"Start\"><span style=\"display:none\">Start</span>⊞<svg class=\"pointer\" viewBox=\"0 0 22 26\"><path d=\"M2 2v18l5-5 4 8 4-2-4-8h8Z\" fill=\"#101827\" stroke=\"white\" stroke-width=\"1.7\"/></svg></i><i>⌕</i><i>▰</i><i>⚙</i>"
+            } else {
+                "<i>⊞</i><i>⌕</i><i>▰</i><i>⚙</i>"
+            };
+            write!(html,"<div class=\"taskbar\"><span class=\"apps\">{icons}</span><span class=\"status\">9:41 &nbsp; · &nbsp; {:02}/{:02}</span></div>",k+1,s.path.len()).unwrap();
+        }
+        html.push_str("</div>");
     }
     write!(html,"</div><p class=\"scene-caption\">Simulated view · {} · Select a numbered view to inspect its click target. To replay, select View 1, then Play demo.</p><ol class=\"note\" aria-label=\"Click order\">", escape(app)).unwrap();
     for target in s.path {
