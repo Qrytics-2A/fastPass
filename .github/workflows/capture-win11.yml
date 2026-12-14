@@ -1,0 +1,57 @@
+name: Capture Windows 11 desktop and macOS Memory
+on:
+  push:
+    paths: ['.github/workflows/capture-win11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  win:
+    runs-on: windows-11-arm
+    timeout-minutes: 5
+    steps:
+      - shell: pwsh
+        run: |
+          mkdir out
+          (Get-CimInstance Win32_OperatingSystem).Caption | Set-Content out/edition.txt
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          Start-Sleep -Seconds 28
+          foreach ($entry in @(@('storage','ms-settings:storagesense'),@('startup','ms-settings:startupapps'),@('apps','ms-settings:appsfeatures'),@('security','windowsdefender://threat'),@('memory','taskmgr'))) {
+            try { Start-Process $entry[1] } catch { Write-Warning $_ }
+            Start-Sleep -Seconds 5
+            $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $im=[System.Drawing.Bitmap]::new($b.Width,$b.Height)
+            $g=[System.Drawing.Graphics]::FromImage($im)
+            $g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size)
+            $im.Save((Join-Path $PWD ('out/'+$entry[0]+'.png')))
+            $g.Dispose(); $im.Dispose()
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows11-native
+          path: out/
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir out
+          open -a 'Activity Monitor'
+          sleep 4
+          screencapture -x out/before.png
+          cat > click.swift <<'SWIFT'
+          import CoreGraphics
+          let p = CGPoint(x: 530, y: 70)
+          let source = CGEventSource(stateID: .hidSystemState)
+          for type in [CGEventType.leftMouseDown, .leftMouseUp] {
+              CGEvent(mouseEventSource: source, mouseType: type, mouseCursorPosition: p, mouseButton: .left)?.post(tap: .cghidEventTap)
+          }
+          SWIFT
+          swift click.swift
+          sleep 4
+          screencapture -x out/after.png
+          sw_vers > out/build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-memory-native
+          path: out/
