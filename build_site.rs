@@ -68,6 +68,31 @@ fn main() -> std::io::Result<()> {
                     _ => None,
                 } {
                     write!(html, r#"<details><summary>View the real macOS screen</summary><figure style="margin:1rem 0"><img src="{image}" width="717" height="626" loading="lazy" style="display:block;width:100%;height:auto" alt="{description}"><figcaption>{description}. Screenshot from macOS Sequoia 15.8.3 (24H241); this is a still reference, not a recording.</figcaption></figure></details>"#).unwrap();
+                } else if let Some((name, description, w, h)) = match (i, j) {
+                    (0, 0) | (0, 2) | (0, 3) => Some((
+                        "security",
+                        "Virus & threat protection: Quick scan, Scan options, and Protection history",
+                        795,
+                        423,
+                    )),
+                    (2, 0) => Some((
+                        "memory",
+                        "Task Manager → Processes → Memory column",
+                        762,
+                        573,
+                    )),
+                    (2, 2) => Some(("startup", "Settings → Apps → Startup", 478, 583)),
+                    (4, 0) => Some(("storage", "Settings → System → Storage", 478, 496)),
+                    (4, 2) => Some((
+                        "apps",
+                        "Settings → Apps → Installed apps; use the Sort by menu",
+                        478,
+                        583,
+                    )),
+                    _ => None,
+                } {
+                    let description = escape(description);
+                    write!(html, r#"<details><summary>View the real Windows 11 screen</summary><figure style="margin:1rem 0"><img src="win11-{name}.webp" width="{w}" height="{h}" loading="lazy" style="display:block;width:100%;height:auto" alt="{description}"><figcaption>{description}. Still reference from Windows 11 Enterprise, not a recording.</figcaption></figure></details>"#).unwrap();
                 } else {
                     simulation::render(&mut html, g, s, i, j);
                 }
