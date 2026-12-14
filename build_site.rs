@@ -55,7 +55,11 @@ fn main() -> std::io::Result<()> {
                     escape(s.title)
                 )
                 .unwrap();
-                simulation::render(&mut html, g, s, i, j);
+                if (i, j) == (1, 0) {
+                    html.push_str(r#"<details><summary>Play authentic macOS screen sequence</summary><figure style="margin:1rem 0"><img src="macos-software-update.webp" width="1024" height="768" style="display:block;width:100%;height:auto" alt="Real macOS System Settings showing General and the Software Update check"><figcaption>Captured on macOS Sequoia 15.8.3 (24H241). This animation sequences real screenshots; it is not a continuous recording.</figcaption></figure></details>"#);
+                } else {
+                    simulation::render(&mut html, g, s, i, j);
+                }
                 write!(
                     html,
                     "<p>{}</p><p><strong>Why it matters:</strong> {}</p></section>",
