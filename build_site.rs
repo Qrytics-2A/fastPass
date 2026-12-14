@@ -57,6 +57,17 @@ fn main() -> std::io::Result<()> {
                 .unwrap();
                 if (i, j) == (1, 0) {
                     html.push_str(r#"<details><summary>Play authentic macOS screen sequence</summary><figure style="margin:1rem 0"><img src="macos-software-update.webp" width="1024" height="768" style="display:block;width:100%;height:auto" alt="Real macOS System Settings showing General and the Software Update check"><figcaption>Captured on macOS Sequoia 15.8.3 (24H241). This animation sequences real screenshots; it is not a continuous recording.</figcaption></figure></details>"#);
+                } else if (i, j) == (3, 0) {
+                    html.push_str(r#"<details><summary>Play the real Activity Monitor sequence</summary><figure style="margin:1rem 0"><img src="mac-memory-native.webp" width="960" height="640" loading="lazy" style="display:block;width:100%;height:auto" alt="Activity Monitor switches to Memory, with the Memory Pressure graph below the process list"><figcaption>Captured on macOS Sequoia 15.8.3 (24H241). This animation sequences real screenshots; it is not a continuous recording.</figcaption></figure></details>"#);
+                } else if let Some((image, description)) = match (i, j) {
+                    (1, 2) | (3, 2) => Some((
+                        "mac-login.webp",
+                        "System Settings → General → Login Items & Extensions",
+                    )),
+                    (5, 0) => Some(("mac-finder.webp", "System Settings → General → Storage")),
+                    _ => None,
+                } {
+                    write!(html, r#"<details><summary>View the real macOS screen</summary><figure style="margin:1rem 0"><img src="{image}" width="717" height="626" loading="lazy" style="display:block;width:100%;height:auto" alt="{description}"><figcaption>{description}. Screenshot from macOS Sequoia 15.8.3 (24H241); this is a still reference, not a recording.</figcaption></figure></details>"#).unwrap();
                 } else {
                     simulation::render(&mut html, g, s, i, j);
                 }
